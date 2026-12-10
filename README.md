@@ -103,7 +103,7 @@ Open your web browser and navigate to:
 
 | Role | Username | Password | Access Privileges |
 | :--- | :--- | :--- | :--- |
-| **System Superuser / Admin** | `rahulgenimineni` | `rahul2811` | Full administrative control, user management, audit logs, model switching |
+| **System Superuser / Admin** | `admin` | `Admin@2026` | Full administrative control, user management, audit logs, model switching |
 | **Consultant Ophthalmologist** | `dr.thorne` | `Doctor@2026` | Clinical diagnostics, patient EHR intake, longitudinal scan comparison |
 
 ---

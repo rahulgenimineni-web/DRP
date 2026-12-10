@@ -95,20 +95,20 @@ def init_db():
     )
     """)
 
-    # Seed Admin User (Requested: ID: rahulgenimineni, Password: rahul2811)
-    c.execute("SELECT * FROM users WHERE username = 'rahulgenimineni'")
+    # Seed Admin User (Requested: ID: admin, Password: Admin@2026)
+    c.execute("SELECT * FROM users WHERE username = 'admin'")
     if not c.fetchone():
         now = time.strftime("%Y-%m-%d %H:%M:%S")
-        admin_hash = hash_password("rahul2811")
+        admin_hash = hash_password("Admin@2026")
         c.execute("""
         INSERT INTO users (username, email, password_hash, role, full_name, department, status, created_by, created_at)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         """, (
-            "rahulgenimineni",
-            "rahul@retinascan.ai",
+            "admin",
+            "admin@retinascan.ai",
             admin_hash,
             "admin",
-            "Rahul Genimineni",
+            "System Administrator",
             "Executive Hospital Administration / Chief Medical IT",
             "active",
             "system",
@@ -131,7 +131,7 @@ def init_db():
             "Dr. Aris Thorne, MD",
             "Vitreoretinal Surgery & Medical Retina",
             "active",
-            "rahulgenimineni",
+            "admin",
             now
         ))
 
@@ -232,7 +232,7 @@ def update_user(original_username: str, new_username: str, full_name: str, role:
             raise ValueError(f"Username '{new_username}' is already in use by another account.")
 
     # Protect root admin role
-    if original_username.strip() == "rahulgenimineni" and role.strip() != "admin":
+    if original_username.strip() == "admin" and role.strip() != "admin":
         role = "admin"
 
     # Update fields
@@ -255,11 +255,11 @@ def update_user(original_username: str, new_username: str, full_name: str, role:
     return get_user_by_username(new_username.strip())
 
 def delete_user(username: str, requester_role: str = "admin") -> bool:
-    """Deletes a user account. Root admin rahulgenimineni cannot be deleted."""
+    """Deletes a user account. Root admin admin cannot be deleted."""
     if requester_role != "admin":
         raise PermissionError("Only an administrator can delete staff accounts.")
-    if username.strip() == "rahulgenimineni":
-        raise ValueError("Root administrator account 'rahulgenimineni' cannot be deleted.")
+    if username.strip() == "admin":
+        raise ValueError("Root administrator account 'admin' cannot be deleted.")
     
     conn = get_db()
     c = conn.cursor()

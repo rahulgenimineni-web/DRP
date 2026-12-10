@@ -389,7 +389,7 @@
           </div>
           <div class="hidden lg:block text-left">
             <div class="flex items-center space-x-1.5">
-              <span id="navUserName" class="text-xs font-bold text-white">Rahul Genimineni</span>
+              <span id="navUserName" class="text-xs font-bold text-white">System Administrator</span>
               <span id="navUserBadge" class="px-1.5 py-0.5 text-[9px] font-bold uppercase rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">ADMIN</span>
             </div>
             <div id="navUserDept" class="text-[10px] text-slate-400 font-mono truncate max-w-[130px]">Medical IT / Admin</div>
@@ -425,7 +425,7 @@
           <i class="fa-solid fa-book-medical text-slate-400"></i>
           <span>Architecture & Docs</span>
         </button>
-        <!-- Admin-Only Tab (Displayed for Rahul Genimineni and Co-Admins) -->
+        <!-- Admin-Only Tab (Displayed for System Administrator and Co-Admins) -->
         <button id="navBtn-admin" onclick="switchAppTab('admin')" class="hidden app-nav-btn flex items-center space-x-2 px-3.5 py-1.5 rounded-xl border border-indigo-500/40 bg-indigo-500/10 text-indigo-300 shadow-sm transition">
           <i class="fa-solid fa-user-gear text-indigo-400"></i>
           <span>Staff & User Management (Admin)</span>
@@ -1313,7 +1313,7 @@
           <div class="flex items-center space-x-3 bg-slate-900/80 px-4 py-2.5 rounded-xl border border-indigo-500/20">
             <div class="text-right">
               <div class="text-[10px] text-slate-400 uppercase font-mono">Current Administrator</div>
-              <div class="text-xs font-bold text-white" id="adminBannerName">Rahul Genimineni</div>
+              <div class="text-xs font-bold text-white" id="adminBannerName">System Administrator</div>
             </div>
             <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></div>
           </div>
@@ -3186,7 +3186,7 @@
 
         currentAdminUsersList = users;
         tbody.innerHTML = users.map(u => {
-          const isRootAdmin = u.username === 'rahulgenimineni';
+          const isRootAdmin = u.username === 'admin';
           const roleBadge = u.role === 'admin' 
             ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 uppercase">ADMIN</span>'
             : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-500/20 text-teal-300 border border-teal-500/30 uppercase">DOCTOR</span>';
@@ -3228,7 +3228,7 @@
         role: document.getElementById('newStaffRole').value,
         department: document.getElementById('newStaffDept').value.trim(),
         email: document.getElementById('newStaffEmail').value.trim(),
-        created_by: currentUser ? currentUser.username : 'rahulgenimineni'
+        created_by: currentUser ? currentUser.username : 'admin'
       };
 
       try {
@@ -3548,7 +3548,7 @@
       const msgDiv = document.getElementById('editUserMsg');
       msgDiv.classList.add('hidden');
 
-      if (user.username === 'rahulgenimineni') {
+      if (user.username === 'admin') {
         roleSelect.disabled = true;
         roleNote.classList.remove('hidden');
       } else {

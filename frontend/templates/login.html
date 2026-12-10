@@ -188,8 +188,8 @@
                             <span class="text-[10px] uppercase font-bold text-indigo-400">Admin</span>
                             <i class="fa-solid fa-bolt text-[10px] text-indigo-400"></i>
                         </div>
-                        <div class="font-bold text-xs text-white group-hover:text-indigo-300 transition">Rahul Genimineni</div>
-                        <div class="text-[10px] font-mono text-slate-400">ID: rahulgenimineni</div>
+                        <div class="font-bold text-xs text-white group-hover:text-indigo-300 transition">System Administrator</div>
+                        <div class="text-[10px] font-mono text-slate-400">ID: admin</div>
                     </button>
 
                     <button type="button" onclick="fillCredentials('doctor')" 
@@ -246,8 +246,8 @@
         function fillCredentials(type) {
             if (type === 'admin') {
                 selectRole('admin');
-                document.getElementById('usernameInput').value = 'rahulgenimineni';
-                document.getElementById('passwordInput').value = 'rahul2811';
+                document.getElementById('usernameInput').value = 'admin';
+                document.getElementById('passwordInput').value = 'Admin@2026';
             } else if (type === 'doctor') {
                 selectRole('doctor');
                 document.getElementById('usernameInput').value = 'dr.thorne';

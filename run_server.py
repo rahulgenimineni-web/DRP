@@ -18,7 +18,7 @@ if __name__ == "__main__":
     port = int(os.environ.get("PORT", 8000))
     print("=" * 70)
     print(f"  Starting RetinaScan AI Clinical Suite on http://localhost:{port}")
-    print(f"  Administrative Superuser: rahulgenimineni (Password: rahul2811)")
+    print(f"  Administrative Superuser: admin           (Password: Admin@2026)")
     print(f"  Clinician Staff Demo:     dr.thorne       (Password: Doctor@2026)")
     print("=" * 70)
     uvicorn.run("backend.app:app", host="0.0.0.0", port=port, app_dir=root_dir)
