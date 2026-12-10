@@ -59,6 +59,7 @@ jobs:
           fi
           SECONDS_TO_RUN=$((DURATION * 60))
 
-          echo "Starting Cloudflare Quick Tunnel for ${DURATION} minutes..."
-          timeout "${SECONDS_TO_RUN}" ./cloudflared tunnel --url http://127.0.0.1:8000 || true
+          echo "Starting SSH tunnel (localhost.run) for ${DURATION} minutes..."
+          timeout "${SECONDS_TO_RUN}" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=30 -R 80:127.0.0.1:8000 nokey@localhost.run || \
+          timeout "${SECONDS_TO_RUN}" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=30 -R 80:127.0.0.1:8000 serveo.net || true
           kill $SERVER_PID || true
