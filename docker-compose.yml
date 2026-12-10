@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  retinascan-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: retinascan_diagnostic_suite
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - PYTHONUNBUFFERED=1
+      - DATASET_ROOT=/data
+    volumes:
+      - ./weights:/app/weights:ro
+      - ./evaluation:/app/evaluation
+      - ./retinascan.db:/app/retinascan.db
+      # Optional: Mount your dataset partition on host to /data
+      # - C:/data_set_for_project:/data:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

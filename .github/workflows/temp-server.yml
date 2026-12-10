@@ -1,0 +1,56 @@
+name: Temporary DRP Demo Server
+
+on:
+  workflow_dispatch:
+    inputs:
+      duration_minutes:
+        description: "How long to keep the server running (max 360 minutes)"
+        required: false
+        default: "240"
+
+jobs:
+  run-server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Install cloudflared
+        run: |
+          curl -L https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 -o cloudflared
+          chmod +x cloudflared
+
+      - name: Start RetinaScan AI server and Cloudflare Tunnel
+        run: |
+          python run_server.py > server.log 2>&1 &
+          SERVER_PID=$!
+
+          for i in $(seq 1 30); do
+            if curl -s http://localhost:8000/login > /dev/null; then
+              echo "Server is up on port 8000."
+              break
+            fi
+            sleep 2
+          done
+
+          DURATION=${{ github.event.inputs.duration_minutes }}
+          if [ -z "$DURATION" ] || [ "$DURATION" -gt 350 ]; then
+            DURATION=350
+          fi
+          SECONDS_TO_RUN=$((DURATION * 60))
+
+          echo "Starting Cloudflare Quick Tunnel for ${DURATION} minutes..."
+          timeout "${SECONDS_TO_RUN}" ./cloudflared tunnel --url http://localhost:8000 || true
+          kill $SERVER_PID || true
