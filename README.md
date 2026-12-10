@@ -1,3 +1,13 @@
+---
+title: RetinaScan AI
+emoji: 👁️
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 8000
+pinned: false
+---
+
 # RetinaScan Pro: Autonomous Diabetic Retinopathy Diagnostic System
 ### Hybrid Deep Learning Architecture for 5-Stage ICDR Severity Grading & Clinical EHR Management
 
